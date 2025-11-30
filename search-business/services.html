@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+
+<head>
+    <title>Search Business Solution </title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description"
+        content="Leading provider of technology solutions including software development, website development, CRM, HRMS, autodialer, and more.">
+    <meta name="keywords"
+        content="technology services, software development, web development, CRM, HRMS, autodialer, Search Business Solution">
+    <meta name="author" content="Search Business Solution">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Search Business Solution - Innovative Technology Services">
+    <meta property="og:description"
+        content="Leading provider of technology solutions including software development, website development, CRM, HRMS, autodialer, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="index.html">
+    <meta property="og:image"
+        content="static/search-business/img/search.png&amp;auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Search Business Solution - Innovative Technology Services">
+    <meta name="twitter:description"
+        content="Leading provider of technology solutions including software development, website development, CRM, HRMS, autodialer, and more.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/search-business/img/search.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts (Outfit) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            :root {
+                /* Primary brand colors (from logo) */
+                --primary-soft: #0BC5B8;
+                /* teal */
+                --secondary-soft: #0EF8FA;
+                /* aqua */
+
+                /* Glassmorphism utilities */
+                --glass-border: rgba(255, 255, 255, 0.5);
+                --glass-bg: rgba(255, 255, 255, 0.4);
+
+                /* Neutral background surface */
+                --surface-color: #f8fafc;
+            }
+
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--surface-color);
+            overflow-x: hidden;
+            color: #1e293b;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+        }
+
+        .loader-blob {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(90deg, #1dcabf, #12f6fa);
+            border-radius: 50%;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.33);
+                opacity: 1;
+            }
+
+            80%,
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes blob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+        }
+
+        .animate-blob {
+            animation: blob 10s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float-reverse {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(15px) rotate(-2deg);
+            }
+        }
+
+        .animate-float-reverse {
+            animation: float-reverse 7s ease-in-out infinite;
+        }
+
+        @keyframes gradient-text {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .animate-gradient-text {
+            background-size: 200% auto;
+            animation: gradient-text 4s linear infinite;
+        }
+
+        /* --- GLASSMORPHISM --- */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(31, 38, 135, 0.15);
+            border-color: #1dcabf;
+        }
+
+        /* --- SCROLL REVEALS --- */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-slide-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal-slide-right {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal-zoom {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-rotate-left {
+            opacity: 0;
+            transform: rotate(-15deg) translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal-rotate-right {
+            opacity: 0;
+            transform: rotate(15deg) translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .active {
+            opacity: 1;
+            transform: translate(0) scale(1) rotate(0);
+        }
+
+        .stagger-1 {
+            transition-delay: 100ms;
+        }
+
+        .stagger-2 {
+            transition-delay: 200ms;
+        }
+
+        .stagger-3 {
+            transition-delay: 300ms;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1dcabf, #12f6fa);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17743768864"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-17743768864');
+    </script>
+
+
+    <style>
+        /* --- HERO ORBIT ANIMATIONS --- */
+        @keyframes orbit {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg) translateX(140px) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg) translateX(140px) rotate(-360deg);
+            }
+        }
+
+        @keyframes orbit-reverse {
+            from {
+                transform: translate(-50%, -50%) rotate(360deg) translateX(180px) rotate(-360deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(0deg) translateX(180px) rotate(0deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px #1dcabf;
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow: 0 0 40px #12f6fa;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float-card {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Container for the orbit system */
+        .orbit-system {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The central core */
+        .orbit-core {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(90deg, #1dcabf, #12f6fa);
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        /* The rotating items */
+        .orbit-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transform-origin: center;
+        }
+
+        /* Inner Orbit Ring */
+        .orbit-ring-1 .orbit-item {
+            animation: orbit 20s linear infinite;
+            /* Spread items evenly around the 20s loop */
+            animation-delay: calc(var(--i, 0) * -2.5s);
+        }
+
+        /* Outer Orbit Ring (Optional larger ring logic) */
+        .orbit-ring-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        /* Floating Status Cards (Success Rate etc) */
+        .floating-status {
+            position: absolute;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: float-card 6s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        /* --- MARQUEE --- */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+
+        .hover-pause:hover {
+            animation-play-state: paused;
+        }
+    </style>
+
+</head>
+
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-blob"></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Animated Background Blobs -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+            class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-indigo-200 rounded-full mix-blend-multiply filter blur-[120px] opacity-40 animate-blob">
+        </div>
+        <div
+            class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-purple-200 rounded-full mix-blend-multiply filter blur-[120px] opacity-40 animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute -bottom-32 left-1/3 w-[600px] h-[600px] bg-pink-200 rounded-full mix-blend-multiply filter blur-[120px] opacity-40 animate-blob animation-delay-4000">
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-2xl px-6 py-3 flex justify-between items-center shadow-sm">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+                    <div class="relative">
+                        <div
+                            class="absolute inset-0  from-indigo-400 to-purple-200 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-200">
+                        </div>
+                        <div class="relative  p-1 rounded-lg">
+                            <img src="/search-business/img/searchbusinesssolution.png" alt="Search Business Solution logo"
+                                class="w-auto h-10 object-contain">
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-sm font-medium 
+          text-[#0A6F73] 
+          hover:text-transparent hover:bg-gradient-to-r 
+          hover:from-[#089E9F] hover:via-[#0BC5B8] hover:to-[#0DEDEB]
+          hover:bg-clip-text 
+          hover:-translate-y-0.5 
+          transition-all duration-500">
+                        Home
+                    </a>
+
+                    <a href="about.html" class="text-sm font-medium 
+          text-[#] 
+          hover:text-transparent hover:bg-gradient-to-r 
+          hover:from-[#303030] hover:via-[#0BC5B8] hover:to-[#0DEDEB]
+          hover:bg-clip-text 
+          hover:-translate-y-0.5 
+          transition-all duration-300">About</a>
+
+
+                    <a href="services.html" class="text-sm font-medium 
+          text-[#303030] 
+          hover:text-transparent hover:bg-gradient-to-r 
+          hover:from-[#089E9F] hover:via-[#0BC5B8] hover:to-[#0DEDEB]
+          hover:bg-clip-text 
+          hover:-translate-y-0.5 
+          transition-all duration-300">Services</a>
+                    <a href="blog.html" class="text-sm font-medium 
+                    
+          text-[#303030] 
+          hover:text-transparent hover:bg-gradient-to-r 
+          hover:from-[#089E9F] hover:via-[#0BC5B8] hover:to-[#0DEDEB]
+          hover:bg-clip-text 
+          hover:-translate-y-0.5 
+          transition-all duration-300">Blog</a>
+                    <a href="contact.html" class="text-sm font-medium 
+          text-[#303030] 
+          hover:text-transparent hover:bg-gradient-to-r 
+          hover:from-[#089E9F] hover:via-[#0BC5B8] hover:to-[#0DEDEB]
+          hover:bg-clip-text 
+          hover:-translate-y-0.5 
+          transition-all duration-300">Contact</a>
+
+<!-- http://127.0.0.1:5500/searchbusinesssolution/contact/index.html -->
+
+                    <a href="contact.html" class="bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-medium 
+          transition-all duration-300 flex items-center gap-2 group
+          hover:bg-gradient-to-r hover:from-[#0DEDEB] hover:via-[#0DEDEB] hover:to-[#09AFB1]
+          hover:shadow-lg hover:shadow-[#0BC5B8]/30 hover:-translate-y-1">
+
+                        Get Started
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button id="mobileMenuBtn"
+                    class="lg:hidden text-slate-700 p-2 hover:bg-slate-100 rounded-lg transition">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden absolute top-full left-0 w-full px-4 mt-2">
+            <div class="glass rounded-2xl p-4 flex flex-col space-y-3 shadow-lg animate-float-reverse">
+                <a href="index.html"
+                    class="block px-4 py-2 rounded-lg hover:bg-indigo-50 text-slate-800 font-medium">Home</a>
+                <a href="about.html"
+                    class="block px-4 py-2 rounded-lg hover:bg-indigo-50 text-slate-800 font-medium">About</a>
+                <a href="services.html"
+                    class="block px-4 py-2 rounded-lg hover:bg-indigo-50 text-slate-800 font-medium">Services</a>
+                <a href="blog.html"
+                    class="block px-4 py-2 rounded-lg hover:bg-indigo-50 text-slate-800 font-medium">Blog</a>
+                <a href="contact.html"
+                    class="block px-4 py-2 rounded-lg hover:bg-indigo-50 text-slate-800 font-medium">Contact</a>
+                <a href="contact.html"
+                    class="block px-4 py-2 rounded-lg bg-indigo-600 text-white font-medium text-center shadow-md">Get
+                    Started</a>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- Main Content -->
+    <main>
+        
+        
+  <!-- Hero Section -->
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="inline-block mb-6 reveal-up">
+            <span class="glass px-4 py-1.5 rounded-full text-xs font-bold text-teal-700 uppercase tracking-wider border border-teal-100 shadow-sm">
+                Our Expertise
+            </span>
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight mb-6 reveal-up stagger-1">
+            Premium 
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-teal-400 to-emerald-300 animate-gradient-text">
+                Digital Solutions
+            </span>
+        </h1>
+        
+        <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-10 reveal-up stagger-2">
+            We deliver end-to-end digital services that strengthen your brand, optimize operations, and unlock new opportunities for growth and innovation.
+        </p>
+    </div>
+
+    <!-- Floating Decorative Elements -->
+    <div class="absolute top-1/4 left-10 animate-float hidden lg:block opacity-60">
+        <div class="glass w-16 h-16 rounded-2xl flex items-center justify-center text-cyan-400 rotate-12">
+            <i data-lucide="layers" class="w-8 h-8"></i>
+        </div>
+    </div>
+    <div class="absolute bottom-1/3 right-10 animate-float-reverse hidden lg:block opacity-60">
+        <div class="glass w-20 h-20 rounded-full flex items-center justify-center text-teal-400 -rotate-12">
+            <i data-lucide="settings" class="w-10 h-10"></i>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- Pricing Section -->
+<section class="py-24 bg-gradient-to-br from-teal-50 via-cyan-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Heading -->
+        <div class="text-center mb-20 reveal-up">
+            <h2 class="text-teal-600 font-bold tracking-wide uppercase mb-2 text-sm">Pricing Plans</h2>
+            <h3 class="text-4xl md:text-5xl font-bold text-slate-900">Flexible Plans for Every Business</h3>
+            <p class="text-slate-600 mt-3 text-lg">Choose a plan tailored to your growth stage and digital needs.</p>
+        </div>
+
+        <!-- Pricing Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto items-start">
+
+            <!-- SILVER PLAN -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-10 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal-slide-left">
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">Silver Plan</h3>
+                <p class="text-slate-600 text-sm mb-6">Perfect for startups and small businesses</p>
+
+                <ul class="space-y-4 text-slate-700 text-sm mb-10">
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> 5-Page Static Website</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> 10 Social Media Posts / Month</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Basic SEO (On-Page Setup)</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Logo Designing</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Google Map Listing</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Multi-Language Support</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> PPC Campaign Setup</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Review Boosting</li>
+                </ul>
+
+                <div class="text-4xl font-bold text-slate-900 mb-6">₹20,000 <span class="text-sm text-slate-500 font-normal">/month</span></div>
+
+                <a href="contact.html"
+                   class="block w-full py-3 rounded-xl border border-slate-300 text-slate-800 font-bold text-center hover:bg-teal-50 transition-all">
+                    Get Started
+                </a>
+            </div>
+
+            <!-- PLATINUM PLAN (POPULAR) -->
+            <div class="relative bg-slate-900 text-white rounded-3xl p-12 shadow-2xl scale-105 reveal-up">
+
+                <div class="absolute top-0 right-0 bg-gradient-to-l from-teal-500 to-cyan-500 text-white text-xs font-bold px-4 py-1 rounded-bl-xl rounded-tr-2xl">
+                    POPULAR
+                </div>
+
+                <h3 class="text-3xl font-bold mb-2">Platinum Plan</h3>
+                <p class="text-slate-300 text-sm mb-8">A complete digital growth bundle for expanding brands</p>
+
+                <ul class="space-y-4 text-slate-200 text-sm mb-10">
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> Full Static or Dynamic Website</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> 16–20 Social Media Posts / Month</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> Branding Kit (Logo + Visiting Card + Banner)</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> SEO (10–15 Keywords Ranking)</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> Google Map Listing Optimization</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> Meta Ads Setup + Optimization</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> Blog / Article Writing (2 Monthly)</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-cyan-300 w-5 h-5"></i> Monthly Strategy & Reporting</li>
+                </ul>
+
+                <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-cyan-300 mb-6">
+                    ₹45,000 <span class="text-sm text-slate-400 font-normal">/month</span>
+                </div>
+
+                <a href="contact.html"
+                   class="block w-full py-4 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold text-center hover:shadow-lg hover:from-teal-600 hover:to-cyan-600 transition-all">
+                    Choose Plan
+                </a>
+            </div>
+
+            <!-- GOLD PLAN -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-10 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal-slide-right">
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">Gold Plan</h3>
+                <p class="text-slate-600 text-sm mb-6">Best for businesses looking to scale aggressively</p>
+
+                <ul class="space-y-4 text-slate-700 text-sm mb-10">
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Full E-Commerce Website</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> 25–30 Social Media Posts / Month</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> SEO (25–30 Keywords Ranking)</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Logo & Branding Assets</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Google & Meta Ads (Full Management)</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Lead Generation Campaigns</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Google My Business (Advanced)</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Email Marketing Setup</li>
+                    <li class="flex items-center gap-2"><i data-lucide="check" class="text-teal-600 w-5 h-5"></i> Payment Gateway Integration</li>
+                </ul>
+
+                <div class="text-4xl font-bold text-slate-900 mb-6">₹95,000 <span class="text-sm text-slate-500 font-normal">/month</span></div>
+
+                <a href="contact.html"
+                   class="block w-full py-3 rounded-xl border border-slate-300 text-slate-800 font-bold text-center hover:bg-teal-50 transition-all">
+                    Contact Sales
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Custom Quote -->
+        <div class="text-center mt-16 reveal-up">
+            <a href="contact.html" 
+               class="inline-flex items-center text-teal-700 font-bold hover:text-cyan-700 transition-all">
+                Need a custom plan? Let's discuss  
+                <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Services Grid -->
+<section class="py-20 bg-white/50 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- A. Static Website Designing -->
+            <div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+                <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                    <i data-lucide="layout" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Static Website Designing</h3>
+                <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+                    Professionally crafted, fast-loading static websites with clean layouts, modern UI, and responsive designs ideal for profiles, portfolios, and landing pages.
+                </p>
+
+                <div class="space-y-3 mb-8">
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Fast-loading static pages</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Corporate & personal layouts</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Responsive & lightweight</div>
+                </div>
+
+                <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹19,000</span></div>
+                <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </div>
+
+            <!-- B. Dynamic Website Development -->
+            <div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+                <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                    <i data-lucide="server" class="w-8 h-8 text-white"></i>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Dynamic Website Development</h3>
+                <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+                    Fully functional, database-driven dynamic websites with login systems, dashboards, workflows, and business-grade backend architecture.
+                </p>
+
+                <div class="space-y-3 mb-8">
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Database-driven architecture</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> User login & admin dashboards</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Automated workflows</div>
+                </div>
+
+                <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹39,000</span></div>
+                <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </div>
+
+            <!-- C. E-Commerce Website Solutions -->
+            <div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+                <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                    <i data-lucide="shopping-cart" class="w-8 h-8 text-white"></i>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">E-Commerce Website Solutions</h3>
+                <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+                    End-to-end e-commerce solutions including product catalogs, secure payments, checkout, inventory management, and mobile-first store design.
+                </p>
+
+                <div class="space-y-3 mb-8">
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Add-to-cart & checkout</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Secure payment gateway</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Inventory & order management</div>
+                </div>
+
+                <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹59,000</span></div>
+                <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </div>
+
+            <!-- D. WordPress Website Development -->
+            <div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+                <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                    <i data-lucide="wordpress" class="w-8 h-8 text-white"></i>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">WordPress Website Development</h3>
+                <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+                    High-quality WordPress development including theme customization, plugin integration, performance optimization, and full site builds.
+                </p>
+
+                <div class="space-y-3 mb-8">
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Theme customization</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Plugin setup</div>
+                    <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Speed & security optimization</div>
+                </div>
+
+                <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹14,000</span></div>
+                <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </div>
+
+
+
+
+            <!-- G. SEO – Search Engine Optimization -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="search" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Search Engine Optimization (SEO)</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        Complete SEO solutions designed to improve ranking, boost traffic, and build long-term visibility across Google search results.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> On-page & technical optimization</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> High-quality backlinks</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Keyword & competitor analysis</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹34,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- H. Google Ads Management -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="badge-dollar-sign" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Google Ads Management</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        ROI-driven Google Ad campaigns including search ads, display ads, retargeting, and performance optimization.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Lead generation campaigns</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Conversion tracking setup</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Performance improvement & scaling</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹5,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- I. Social Media Management -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Social Media Management</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        Professionally managed social media profiles with consistent branding, high-quality creatives, and performance-focused engagement.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Social media creatives</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Page setup & optimization</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Growth & engagement strategies</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹9,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- J. Graphic Designing -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="image" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Graphic Designing</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        High-quality visuals including social media designs, flyers, brochures, ads, banners, and business identity creatives.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Social media posts
+        </div>
+        <div class="flex items-center text-sm text-slate-500">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Flyers, brochures & banners
+        </div>
+        <div class="flex items-center text-sm text-slate-500">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Brand design materials
+        </div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹14,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- K. Logo Design -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="feather" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Logo & Branding Design</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        Premium logo creation with brand identity development, typography, color palettes, and complete brand styling.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Professional logo concepts</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Brand guidelines</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Iconography & typography</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹1,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- L. Content Writing -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="edit" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Content Writing Services</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        Engaging, SEO-friendly content crafted for websites, blogs, social media, marketing campaigns, and business communications.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Website & landing page content</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Blog & article writing</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Social media copywriting</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">5,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- M. Google My Business Optimization -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="map-pin" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Google My Business (GMB)</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        Improve your local visibility with optimized Google Business profiles designed to attract local customers and increase inquiries.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> GMB setup & optimization</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Local SEO improvements</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Monthly posting & management</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹5,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- N. Email Marketing -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="mail" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Email Marketing Solutions</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        Automated, high-converting email marketing campaigns designed for retention, engagement, and customer reactivation.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Email automation & workflows</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Newsletter designing</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Bulk email setup</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹5,999</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+<!-- O. Website Maintenance -->
+<div class="glass-card rounded-3xl p-8 hover:border-cyan-300 group reveal-up">
+    <div class="w-16 h-16 bg-gradient-to-br from-[#4de7e7] to-[#008b8b] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+        <i data-lucide="wrench" class="w-8 h-8 text-white"></i>
+    </div>
+
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">Website Maintenance</h3>
+    <p class="text-slate-600 mb-8 text-sm leading-relaxed">
+        Complete website upkeep including updates, backups, bug fixes, performance upgrades, and advanced monitoring.
+    </p>
+
+    <div class="space-y-3 mb-8">
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Monthly updates & security patches</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Performance optimization</div>
+        <div class="flex items-center text-sm text-slate-500"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mr-2"></i> Regular backups</div>
+    </div>
+
+    <div class="mb-8"><span class="text-2xl font-bold text-cyan-700">₹5,000</span></div>
+    <a href="#" class="inline-flex items-center font-bold text-cyan-700 hover:text-cyan-900 transition">
+        Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+    </a>
+</div>
+
+
+
+
+
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- Development Process -->
+<section class="py-24 bg-white/30 overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+  <div class="text-center mb-20 reveal-up">
+    <h2 class="font-bold tracking-wide uppercase mb-2 text-sm 
+        bg-gradient-to-r from-cyan-400 via-teal-500 to-emerald-400 
+        bg-clip-text text-transparent">
+        Methodology
+    </h2>
+
+    <h3 class="text-4xl md:text-5xl font-bold 
+        bg-gradient-to-r from-cyan-500 via-teal-600 to-emerald-500 
+        bg-clip-text text-transparent">
+        Our Process
+    </h3>
+
+    <p class="text-slate-500 mt-4 max-w-2xl mx-auto">
+        A refined, strategic workflow designed to deliver clarity, speed, and exceptional results at every stage of your project.
+    </p>
+</div>
+
+        
+        <div class="relative grid grid-cols-1 lg:grid-cols-4 gap-12">
+
+            <!-- Step 1 -->
+            <div class="relative text-center group reveal-slide-left">
+                <div class="hidden lg:block process-line"></div>
+                <div class="w-20 h-20 mx-auto bg-white rounded-2xl shadow-lg border border-indigo-100 flex items-center justify-center mb-6 relative z-10 group-hover:scale-110 transition-transform duration-500 animate-float-icon">
+                    <span class="text-2xl font-bold text-indigo-600">01</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Discovery & Requirement Analysis</h3>
+                <p class="text-slate-500 text-sm leading-relaxed px-4">
+                    We begin by understanding your business objectives, user expectations, and technical needs, enabling us to define a precise and effective project roadmap.
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative text-center group reveal-up stagger-1">
+                <div class="hidden lg:block process-line"></div>
+                <div class="w-20 h-20 mx-auto bg-white rounded-2xl shadow-lg border border-purple-100 flex items-center justify-center mb-6 relative z-10 group-hover:scale-110 transition-transform duration-500 animate-float-icon" style="animation-delay: 1s;">
+                    <span class="text-2xl font-bold text-purple-600">02</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Strategic UI/UX Design</h3>
+                <p class="text-slate-500 text-sm leading-relaxed px-4">
+                    We transform insights into intuitive wireframes and polished interface designs that elevate user experience and reflect your brand identity.
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative text-center group reveal-up stagger-2">
+                <div class="hidden lg:block process-line"></div>
+                <div class="w-20 h-20 mx-auto bg-white rounded-2xl shadow-lg border border-pink-100 flex items-center justify-center mb-6 relative z-10 group-hover:scale-110 transition-transform duration-500 animate-float-icon" style="animation-delay: 2s;">
+                    <span class="text-2xl font-bold text-pink-600">03</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Development & Engineering</h3>
+                <p class="text-slate-500 text-sm leading-relaxed px-4">
+                    Using agile development practices, our team builds scalable, high-performance digital solutions engineered for security, reliability, and long-term growth.
+                </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative text-center group reveal-slide-right">
+                <div class="w-20 h-20 mx-auto bg-slate-900 rounded-2xl shadow-lg flex items-center justify-center mb-6 relative z-10 group-hover:scale-110 transition-transform duration-500 animate-float-icon" style="animation-delay: 3s;">
+                    <span class="text-2xl font-bold text-white">04</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Launch & Continuous Support</h3>
+                <p class="text-slate-500 text-sm leading-relaxed px-4">
+                    Once tested and validated, we deploy your solution seamlessly and provide ongoing monitoring, maintenance, and optimization to ensure long-term success.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Technologies Grid -->
+<section class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Title -->
+        <div class="text-center mb-16 reveal-up">
+            <h2 class="font-bold tracking-wide uppercase mb-2 text-sm 
+                bg-gradient-to-r from-cyan-400 via-teal-500 to-emerald-400 
+                bg-clip-text text-transparent">
+                Our Stack
+            </h2>
+
+            <h3 class="text-4xl md:text-5xl font-bold 
+                bg-gradient-to-r from-cyan-500 via-teal-600 to-emerald-500 
+                bg-clip-text text-transparent">
+                Technologies We Use
+            </h3>
+
+            <p class="text-slate-500 mt-4 max-w-2xl mx-auto">
+                A powerful combination of modern technologies that enables us to build secure, scalable, and high-performance digital solutions.
+            </p>
+        </div>
+
+        <!-- Tech Logos Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+
+            <!-- HTML -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                <span>HTML5</span>
+            </div>
+
+            <!-- CSS -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                <span>CSS3</span>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                <span>JavaScript</span>
+            </div>
+
+            <!-- Node.js -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+                <span>Node.js</span>
+            </div>
+
+            <!-- Express.js -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js">
+                <span>Express.js</span>
+            </div>
+
+            <!-- MongoDB -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB">
+                <span>MongoDB</span>
+            </div>
+
+            <!-- React.js -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                <span>React.js</span>
+            </div>
+
+            <!-- Java -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+                <span>Java</span>
+            </div>
+
+            <!-- Spring Boot -->
+            <div class="tech-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot">
+                <span>Spring Boot</span>
+            </div>
+
+
+            <!-- Google Ads -->
+            <div class="tech-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/609/609803.png" alt="Google Ads">
+                <span>Google Ads</span>
+            </div>
+
+            <!-- Meta Ads -->
+            <div class="tech-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968854.png" alt="Meta Ads">
+                <span>Meta Ads</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Professional Tech Card Styles -->
+<style>
+.tech-card {
+    @apply flex flex-col items-center p-6 rounded-2xl bg-white shadow-sm 
+           hover:shadow-lg hover:bg-cyan-50 transition-all duration-300 
+           group border border-gray-100;
+}
+.tech-card img {
+    @apply w-12 h-12 mb-3 group-hover:scale-110 transition-transform;
+}
+.tech-card span {
+    @apply text-xs font-bold text-slate-700;
+}
+</style>
+
+
+<!-- CTA Section -->
+<section class="py-24 px-4 relative z-10">
+    <div class="max-w-5xl mx-auto reveal-zoom">
+        <div class="relative rounded-[3rem] overflow-hidden shadow-2xl bg-slate-900 text-white text-center py-20 px-8 group">
+            
+            <!-- Animated Aqua Background -->
+            <div class="absolute inset-0 opacity-40">
+                <div class="absolute w-[500px] h-[500px] bg-cyan-500 rounded-full blur-3xl -top-20 -left-20 animate-blob"></div>
+                <div class="absolute w-[500px] h-[500px] bg-teal-500 rounded-full blur-3xl -bottom-20 -right-20 animate-blob animation-delay-2000"></div>
+            </div>
+
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 
+                    bg-gradient-to-r from-cyan-400 via-teal-500 to-emerald-400 bg-clip-text text-transparent">
+                    Ready to Transform Your Vision?
+                </h2>
+
+                <p class="text-slate-300 text-xl mb-10 max-w-2xl mx-auto">
+                    Let’s discuss your project and build a custom solution that delivers performance, scalability, and real business impact.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-5">
+
+                    <!-- Primary CTA -->
+                    <a href="../contact/index.html" 
+                       class="bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 
+                              text-white px-10 py-4 rounded-2xl font-bold text-lg shadow-lg 
+                              hover:shadow-cyan-500/40 hover:-translate-y-1 transition-all duration-300 
+                              flex items-center justify-center gap-2">
+                        Start a Project
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </a>
+
+                    <!-- Secondary CTA -->
+                    <a href="tel:+919792461665" 
+                       class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-4 
+                              rounded-2xl font-bold text-lg hover:bg-white/20 hover:-translate-y-1 
+                              transition-all duration-300 flex items-center justify-center gap-2">
+                        <i data-lucide="phone" class="w-5 h-5"></i> Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+    
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer
+        class="bg-white/60 backdrop-blur-md border-t border-slate-200 pt-16 pb-8 text-center md:text-left relative z-10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+
+                <!-- Company Info -->
+                <div class="col-span-2">
+                    <div class="flex items-center justify-center md:justify-start mb-4">
+                        <div class="p-1 bg-[#E6FFFD] rounded-lg">
+                            <img src="/search-business/img/search.png" alt="Search Business Solution Logo"
+                                class="w-9 h-9 object-contain">
+                        </div>
+                        <span class="text-2xl font-bold text-slate-800 ml-2">Search Business Solution</span>
+                    </div>
+
+                    <p class="text-slate-600 max-w-sm mx-auto md:mx-0 leading-relaxed">
+                        Delivering modern, scalable, and impact-driven technology solutions designed to help businesses
+                        grow confidently in today’s digital world.
+                    </p>
+
+                    <!-- Social Icons -->
+                    <div class="flex justify-center md:justify-start space-x-4 mt-6">
+
+                        <a href="https://www.facebook.com/"
+                            class="p-2 bg-slate-100 rounded-full hover:bg-[#0DEDEB]/20 hover:text-[#089E9F] transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/madhav-chaurasiya-81669a367/"
+                            class="p-2 bg-slate-100 rounded-full hover:bg-[#0DEDEB]/20 hover:text-[#089E9F] transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/searchbusinesssolution/"
+                            class="p-2 bg-slate-100 rounded-full hover:bg-[#0DEDEB]/20 hover:text-[#089E9F] transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+
+                        <a href="https://github.com/MadhavBhaiya01"
+                            class="p-2 bg-slate-100 rounded-full hover:bg-[#0DEDEB]/20 hover:text-[#089E9F] transition-colors">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+
+                        <a href="mailto:searchbusinesssolution@gmail.com"
+                            class="p-2 bg-slate-100 rounded-full hover:bg-[#0DEDEB]/20 hover:text-[#089E9F] transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-600 text-sm">
+                        <li><a href="index.html" class="hover:text-[#089E9F] transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-[#089E9F] transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="hover:text-[#089E9F] transition-colors">Services</a>
+                        </li>
+                        <li><a href="blog.html" class="hover:text-[#089E9F] transition-colors">Blog</a></li>
+                        <li><a href="contact.html" class="hover:text-[#089E9F] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-4">Contact</h4>
+                    <ul class="space-y-3 text-slate-600 text-sm">
+
+                        <li class="flex items-start gap-2 justify-center md:justify-start">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-1 text-[#089E9F]"></i>
+                            <span>WZ-247, 4th Floor, Pillar No. 661,<br>Uttam Nagar, New Delhi</span>
+                        </li>
+
+                        <li class="flex items-center gap-2 justify-center md:justify-start">
+                            <i data-lucide="phone" class="w-4 h-4 text-[#089E9F]"></i>
+                            <span>9792461665</span>
+                        </li>
+
+                        <li class="flex items-center gap-2 justify-center md:justify-start">
+                            <i data-lucide="mail" class="w-4 h-4 text-[#089E9F]"></i>
+                            <span>searchbusinesssolution@gmail.com</span>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div
+                class="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+
+                <p>© 2025 Search Business Solution. All rights reserved.</p>
+
+
+
+            </div>
+        </div>
+    </footer>
+
+   <!-- Back to Top Button -->
+<button id="backToTop"
+    class="fixed bottom-8 right-8 w-12 h-12 
+           rounded-full shadow-lg 
+           bg-gradient-to-br from-[#089E9F] via-[#0BC5B8] to-[#0DEDEB]
+           text-white 
+           hover:opacity-90 hover:shadow-2xl
+           transition-all duration-300 
+           flex items-center justify-center 
+           z-40 opacity-0 pointer-events-none translate-y-10">
+    <i data-lucide="arrow-up" class="w-6 h-6"></i>
+</button>
+
+
+    <!-- JavaScript -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 1000);
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const animatedElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-zoom, .reveal-slide-left, .reveal-slide-right, .reveal-rotate-left, .reveal-rotate-right');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Navbar & Scroll Progress
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            const scrollProgress = document.getElementById('scrollProgress');
+            const backToTopBtn = document.getElementById('backToTop');
+
+            // Navbar blur toggle
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-6');
+                navbar.firstElementChild.firstElementChild.classList.add('bg-white/80', 'backdrop-blur-xl');
+            } else {
+                navbar.classList.add('py-6');
+                navbar.classList.remove('py-2');
+                navbar.firstElementChild.firstElementChild.classList.remove('bg-white/80', 'backdrop-blur-xl');
+            }
+
+            // Scroll Progress Width
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = scrollPercentage + '%';
+
+            // Back to top visibility
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+
+        // Back to Top Action
+        document.getElementById('backToTop').addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+    </script>
+
+
+    <!-- Specific JS for Home is already covered by global scripts in base.html -->
+
+</body>
+
+<!-- Mirrored from Search Business Solution.in/ by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 21 Nov 2025 06:53:57 GMT -->
+
+</html>
